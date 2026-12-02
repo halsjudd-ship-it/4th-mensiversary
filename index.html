@@ -484,7 +484,7 @@ $("open").onclick=()=>{$("intro").classList.add("gone");document.body.classList.
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll(".rv").forEach((el,i)=>{if(el.closest(".hero"))el.style.transitionDelay=i*.15+"s";io.observe(el)});
   startSong()};
-$("hug").onclick=e=>{hearts(36);toast("Peluk virtual terkirim ❄♡")};
+$("hug").onclick=e=>{hearts(36);toast("Hugs sent ❄♡")};
 /* lagu: file mp3 ATAU link Spotify/YouTube */
 let songEl=null;
 function startSong(){
