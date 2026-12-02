@@ -188,7 +188,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;back
 .radio.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
 .radio.playing .eq i:nth-child(2){animation-delay:.12s}.radio.playing .eq i:nth-child(3){animation-delay:.27s}.radio.playing .eq i:nth-child(4){animation-delay:.05s}.radio.playing .eq i:nth-child(5){animation-delay:.2s}
 @keyframes eq{to{height:22px}}
-.prog{height:5px;margin-top:9px;background:rgba(80,60,20,.25);border-radius:4px;cursor:pointer;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#c33}
+/* (diperbaiki) selector progress radio dibatasi ke .dial supaya tidak bentrok dengan .prog di Secret Letter */
+.dial .prog{height:5px;margin-top:9px;background:rgba(80,60,20,.25);border-radius:4px;cursor:pointer;overflow:hidden}.dial .prog i{display:block;height:100%;width:0;background:#c33}
 .rmain{display:grid;grid-template-columns:1fr 210px;gap:18px;margin-top:18px}
 .grille{min-height:170px;border-radius:16px;background:radial-gradient(circle,#3b4d7a 26%,transparent 30%) 0 0/13px 13px,#c8d5ee;box-shadow:inset 0 4px 12px rgba(0,0,0,.45)}
 .rctrl input{width:100%;accent-color:#e8cf86}
@@ -228,7 +229,7 @@ footer{text-align:center;padding:10px 20px 60px;font-style:italic;color:var(--le
 #music{width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);box-shadow:var(--shadow);font-size:1.3rem;color:var(--deep)}
 #music.spin{animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 #pbox{width:min(330px,86vw);padding:14px;display:none}#pbox.show{display:block}
-.pt{font:italic 600 1.05rem var(--serif);color:var(--deep);margin-bottom:8px}
+#pbox .pt{font:italic 600 1.05rem var(--serif);color:var(--deep);margin-bottom:8px}
 #pBody iframe{width:100%;border:0;border-radius:12px}#pBody audio{width:100%}
 @media(max-width:760px){.ws{grid-template-columns:1fr}.collage{grid-template-columns:1fr;gap:30px}.cal{width:100%;max-width:330px;margin:0 auto;order:-1}.sheet{grid-template-columns:1fr}.pz{min-height:150px}}
 </style>
@@ -396,45 +397,46 @@ footer{text-align:center;padding:10px 20px 60px;font-style:italic;color:var(--le
 
 <script>
 /* ================= EDIT DI SINI ================= */
+/* Semua file media berada di folder assets/ (sejajar dengan file HTML ini) */
 const CONFIG={
   nameA:"Kaia", nameB:"Judd",
-  photoA:"", photoB:"", photoTogether:"",     // contoh: "kaia.jpg"
+  photoA:"", photoB:"", photoTogether:"",     // contoh: "assets/kaia.jpg"
   start:"2026-08-03",                          // tanggal jadian
   date:"2026-12-03",                           // mensiversary ke-4
   notesA:["I cherish you ♡","You're my favorite","Your presence calms me down","Thank you, Baby"],
   notesB:["I admire you, Kaia ♡","I'm always proud of you","You're always amazing","Stay here with me, ya? ❄"],
   memories:[                                   // index 0 = hari jadian, 1-4 = mensiversary ke-1 s/d ke-4
     "August 3rd 2026 — Our first day. Back then there were so many things that made me think maybe I'd already fallen that deep for your charm. I even thought I was kinda crossing the line asking you to be my girlfriend, but turns out you felt the same way about me.",
-    "1st Mensiversary: even though we were both busy at that timme, we still managed to find our way back to each other.",
+    "1st Mensiversary: even though we were both busy at that time, we still managed to find our way back to each other.",
     "2nd Mensiversary: more and more problems came our way, but it turned out that was one of the things that brought us even closer.",
     "3rd Mensiversary: at first I started wavering about my feelings because of how busy we were, but thankfully I got through it, so I could keep growing without having to let go of you, someone I love so much.",
     "4th Mensiversary ♡ can't believe we've come this far, and I'm still falling in love with you every single day, Kai."],
   song:{title:"About You — The 1975",          // lagu kita
-        link:"",                               // (tidak dipakai) link Spotify / YouTube lagunya (lihat catatan)
-        file:"about-you.mp3"},                              // ATAU nama file mp3 di folder yang sama, contoh: "about-you.mp3"
+        link:"",                               // (tidak dipakai) link Spotify / YouTube lagunya
+        file:"assets/about-you.mp3"},          // file mp3 di folder assets/
   letter:"Kaia,\n\nThese four months have felt like a roller coaster.\nSo many obstacles we've been through.\n\nSo many ups and downs we've gone through. So many jokes and laughs we've shared to cheer each other up. So many misunderstandings that made us drift apart for a bit. But thanks for still choosing me at every chance there was. Thanks for being a calm place to come home to. Thanks for always being there with me. Thanks for staying with me even though I've got so many flaws that could've easily been a reason for you to walk away from me.",
   sign:"— Judd",
   bloom:["it started slow, from the little things we kept together.",
          "grew strong 'cause we had each other's back.",
          "bloomed beautifully, 'cause of you'."],
-  /* RADIO: tiap lagu = file mp3 di folder yang sama. freq (88-108) = posisi di dial */
+  /* RADIO: tiap lagu = file mp3 di folder assets/. freq (88-108) = posisi di dial */
   radio:[
-    {title:"Entangled",artist:"The Ivy",file:"lagu1.mp3",freq:90.5},
-    {title:"Komang",artist:"Raim Laode",file:"lagu2.mp3",freq:95.3},
-    {title:"Drive By",artist:"Eric Bellinger",file:"lagu3.mp3",freq:99.9},
-    {title:"Teenage Fever",artist:"Drake",file:"lagu4.mp3",freq:104.7}
+    {title:"Entangled",artist:"The Ivy",file:"assets/lagu1.mp3",freq:90.5},
+    {title:"Komang",artist:"Raim Laode",file:"assets/lagu2.mp3",freq:95.3},
+    {title:"Drive By",artist:"Eric Bellinger",file:"assets/lagu3.mp3",freq:99.9},
+    {title:"Teenage Fever",artist:"Drake",file:"assets/lagu4.mp3",freq:104.7}
   ],
-  /* TV: tiap saluran = file video (mp4) di folder yang sama, ATAU link YouTube */
+  /* TV: tiap saluran = file video (mp4) di folder assets/, ATAU link YouTube */
   tv:[
-    {title:"Clip One",file:"video1.mp4"},
-    {title:"Clip Two",file:"video2.mp4"},
-    {title:"Clip Three",file:"video3.mp4"}
+    {title:"Clip One",file:"assets/video1.mp4"},
+    {title:"Clip Two",file:"assets/video2.mp4"},
+    {title:"Clip Three",file:"assets/video3.mp4"}
   ]
 };
 const FILMS=[
- {title:"Habibie & Ainun",type:"Film",img:"",c1:"#9fb7e3",c2:"#5d7bb5",reason:"You're so like Ainun, patient, not much of a talker, but always right there behind me. Just like Aunin who quietly stood by Habibie through all his wild ambitions. You're the kind of person who doesn't make a lot of noise to make a huge difference."},
+ {title:"Habibie & Ainun",type:"Film",img:"",c1:"#9fb7e3",c2:"#5d7bb5",reason:"You're so like Ainun, patient, not much of a talker, but always right there behind me. Just like Ainun who quietly stood by Habibie through all his wild ambitions. You're the kind of person who doesn't make a lot of noise to make a huge difference."},
  {title:"10 Things I Hate About You",type:"Film",img:"",c1:"#c4d3f1",c2:"#7690c4",reason:"You're my Katherine. All prickly on the outside, stubborn as hell, but secretly keeping a long list of reasons why you actually care. Just like Kat Stratford who acted like she couldn't stand Patrick but ended up writing that poem listing all the things she hated, which was really just her way of saying she loved him."},
- {title:"Titanic",type:"Film",img:"",c1:"#aebfe6",c2:"#4b67a1",reason:"You made me get why Jack was willing to do anything , 'cause once you find someone who makes life feel bigger, you ain''t ever gonna wanna go back to the old version of yourself. Remember that scene where Jack takes Rose to the lower deck party and she dance like nobody's watching? That's what you do to me, you pull me out of my boring, predictable world and show me what it actually feels like to live. And like Jack who froze in the water just so Rose could survive, I'd do the same for you without a second thought, 'cause loving you makes every sacrifice worth it."},
+ {title:"Titanic",type:"Film",img:"",c1:"#aebfe6",c2:"#4b67a1",reason:"You made me get why Jack was willing to do anything , 'cause once you find someone who makes life feel bigger, you ain't ever gonna wanna go back to the old version of yourself. Remember that scene where Jack takes Rose to the lower deck party and she dance like nobody's watching? That's what you do to me, you pull me out of my boring, predictable world and show me what it actually feels like to live. And like Jack who froze in the water just so Rose could survive, I'd do the same for you without a second thought, 'cause loving you makes every sacrifice worth it."},
  {title:"After",type:"Film",img:"",c1:"#d0dcf4",c2:"#8aa2d0",reason:"You're like Tessa, looks all calm, put-together, the good girl everyone thinks has her whole life figured out. But the moment she meets Hardin, she starts questioning everything. And that's kinda what you did to me. You showed up and suddenly my life that was all straight and boring got colors I never even imagined. Hardin's mess, stubborn, hard-headed, screws up all the time, but underneath all that, he just wants to be loved and figure out how to be better for Tessa. I feel that, Kai. I'm not even perfect, sometimes I'm harsh, sometimes I piss you off, but you stay anyway. You see something in me that nobody else does. Like Tessa who finally reads Hardin's essay and realizes that behind all the chaos, there's real, genuine love. You're the reason I wanna keep growing for us."}
 ];
 // [kata, baris, kolom, arah]  arah: H mendatar, V menurun, D miring, R mendatar terbalik   (grid 13 x 9)
