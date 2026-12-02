@@ -400,7 +400,9 @@ footer{text-align:center;padding:10px 20px 60px;font-style:italic;color:var(--le
 /* Semua file media berada di folder assets/ (sejajar dengan file HTML ini) */
 const CONFIG={
   nameA:"Kaia", nameB:"Judd",
-  photoA:"", photoB:"", photoTogether:"",     // contoh: "assets/kaia.jpg"
+photoA:"assets/kaia.jpg",          // foto bulat kiri (Kaia)
+photoB:"assets/judd.jpg",          // foto bulat kanan (kamu)
+photoTogether:"assets/kita.jpg",   // dua polaroid di bagian Find A Words
   start:"2026-08-03",                          // tanggal jadian
   date:"2026-12-03",                           // mensiversary ke-4
   notesA:["I cherish you ♡","You're my favorite","Your presence calms me down","Thank you, Baby"],
@@ -434,10 +436,10 @@ const CONFIG={
   ]
 };
 const FILMS=[
- {title:"Habibie & Ainun",type:"Film",img:"",c1:"#9fb7e3",c2:"#5d7bb5",reason:"You're so like Ainun, patient, not much of a talker, but always right there behind me. Just like Ainun who quietly stood by Habibie through all his wild ambitions. You're the kind of person who doesn't make a lot of noise to make a huge difference."},
- {title:"10 Things I Hate About You",type:"Film",img:"",c1:"#c4d3f1",c2:"#7690c4",reason:"You're my Katherine. All prickly on the outside, stubborn as hell, but secretly keeping a long list of reasons why you actually care. Just like Kat Stratford who acted like she couldn't stand Patrick but ended up writing that poem listing all the things she hated, which was really just her way of saying she loved him."},
- {title:"Titanic",type:"Film",img:"",c1:"#aebfe6",c2:"#4b67a1",reason:"You made me get why Jack was willing to do anything , 'cause once you find someone who makes life feel bigger, you ain't ever gonna wanna go back to the old version of yourself. Remember that scene where Jack takes Rose to the lower deck party and she dance like nobody's watching? That's what you do to me, you pull me out of my boring, predictable world and show me what it actually feels like to live. And like Jack who froze in the water just so Rose could survive, I'd do the same for you without a second thought, 'cause loving you makes every sacrifice worth it."},
- {title:"After",type:"Film",img:"",c1:"#d0dcf4",c2:"#8aa2d0",reason:"You're like Tessa, looks all calm, put-together, the good girl everyone thinks has her whole life figured out. But the moment she meets Hardin, she starts questioning everything. And that's kinda what you did to me. You showed up and suddenly my life that was all straight and boring got colors I never even imagined. Hardin's mess, stubborn, hard-headed, screws up all the time, but underneath all that, he just wants to be loved and figure out how to be better for Tessa. I feel that, Kai. I'm not even perfect, sometimes I'm harsh, sometimes I piss you off, but you stay anyway. You see something in me that nobody else does. Like Tessa who finally reads Hardin's essay and realizes that behind all the chaos, there's real, genuine love. You're the reason I wanna keep growing for us."}
+ {title:"Habibie & Ainun",type:"Film",img:"assets/habibieainun.jpg",c1:"#9fb7e3",c2:"#5d7bb5",reason:"You're so like Ainun, patient, not much of a talker, but always right there behind me. Just like Ainun who quietly stood by Habibie through all his wild ambitions. You're the kind of person who doesn't make a lot of noise to make a huge difference."},
+ {title:"10 Things I Hate About You",type:"Film",img:"assets/10-things.jpg",c1:"#c4d3f1",c2:"#7690c4",reason:"You're my Katherine. All prickly on the outside, stubborn as hell, but secretly keeping a long list of reasons why you actually care. Just like Kat Stratford who acted like she couldn't stand Patrick but ended up writing that poem listing all the things she hated, which was really just her way of saying she loved him."},
+ {title:"Titanic",type:"Film",img:"assets/titanic.jpg",c1:"#aebfe6",c2:"#4b67a1",reason:"You made me get why Jack was willing to do anything , 'cause once you find someone who makes life feel bigger, you ain't ever gonna wanna go back to the old version of yourself. Remember that scene where Jack takes Rose to the lower deck party and she dance like nobody's watching? That's what you do to me, you pull me out of my boring, predictable world and show me what it actually feels like to live. And like Jack who froze in the water just so Rose could survive, I'd do the same for you without a second thought, 'cause loving you makes every sacrifice worth it."},
+ {title:"After",type:"Film",img:"assets/after.jpg",c1:"#d0dcf4",c2:"#8aa2d0",reason:"You're like Tessa, looks all calm, put-together, the good girl everyone thinks has her whole life figured out. But the moment she meets Hardin, she starts questioning everything. And that's kinda what you did to me. You showed up and suddenly my life that was all straight and boring got colors I never even imagined. Hardin's mess, stubborn, hard-headed, screws up all the time, but underneath all that, he just wants to be loved and figure out how to be better for Tessa. I feel that, Kai. I'm not even perfect, sometimes I'm harsh, sometimes I piss you off, but you stay anyway. You see something in me that nobody else does. Like Tessa who finally reads Hardin's essay and realizes that behind all the chaos, there's real, genuine love. You're the reason I wanna keep growing for us."}
 ];
 // [kata, baris, kolom, arah]  arah: H mendatar, V menurun, D miring, R mendatar terbalik   (grid 13 x 9)
 const WORDS=[["MENSIVERSARY",1,0,"H"],["COUPLE",3,5,"H"],["HAPPY",5,0,"H"],["KAIA",7,5,"R"],["LOVE",3,11,"V"],["FOUR",4,8,"V"]];
@@ -652,7 +654,7 @@ function bgPause(){if(songEl&&songEl.tagName==="AUDIO"){songEl.pause();$("music"
   function tune(k){show(k);hiss(420);clearTimeout(tm);a.pause();tm=setTimeout(()=>{a.src=R[i].file;a.play().catch(()=>{})},420)}
   function power(p,k){on=p;rd.classList.toggle("on",p);
     if(p)tune(k===undefined?i:k);
-    else{clearTimeout(tm);a.pause();$("rTitle").textContent="Radio mati";$("rSub").textContent="Pencet ⏻ untuk menyalakan";$("needle").style.left="0%";stn.forEach(b=>b.classList.remove("act"));pg.style.width="0"}}
+    else{clearTimeout(tm);a.pause();$("rTitle").textContent="Radio's off";$("rSub").textContent="Pencet ⏻ untuk menyalakan";$("needle").style.left="0%";stn.forEach(b=>b.classList.remove("act"));pg.style.width="0"}}
   a.onplay=()=>{setP(true);bgPause();tvPause()};a.onpause=()=>setP(false);
   a.onerror=()=>{if(on)$("rSub").textContent="Sinyal hilang · file "+R[i].file+" tidak ditemukan";setP(false)};
   a.onended=()=>tune(i+1);
